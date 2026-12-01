@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Подземелья и команды — Петрашин Алексей</title>
+
+  <meta name="description"
+        content="Проектирование геймифицированного экзамена по Linux и Bash для учебного центра CTSG.">
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="../src/favicon/favicon-32x32.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dungeon.css">
+
+</head>
+
+<body class="dungeon-body">
+
+  <header class="site-header">
+
+    <a class="logo" href="../index.html">
+      Петрашин Алексей
+    </a>
+
+  </header>
+
+  <main class="dungeon-page">
+    <section class="project-page dungeon-hero">
+
+      <a class="back-link" href="../index.html#projects">
+        ← Назад к проектам
+      </a>
+
+      <h1>Подземелья и команды</h1>
+      <p class="dungeon-hero-description">
+        Проект геймифицированного экзамена, в котором
+        терминал становится игровым пространством,
+        команды — заклинаниями, а практические
+        задачи — препятствиями на пути
+        к финальному боссу.
+      </p>
+
+
+    </section>
+
+
+    <!-- ГЛАВНАЯ ИЛЛЮСТРАЦИЯ -->
+
+    <figure class="dungeon-cover">
+
+      <div class="dungeon-image-placeholder
+                  dungeon-placeholder-dark">
+
+        <span>01 / COVER</span>
+
+        <strong>Обложка подземелья</strong>
+
+        <small>
+          Главная атмосферная иллюстрация проекта
+        </small>
+
+      </div>
+
+      <!--
+      <img
+        src="../src/pic/dungeon/dungeon-cover.png"
+        alt="Подземелья и команды">
+      -->
+
+    </figure>
+
+
+    <!-- =========================================
+         КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ
+         ========================================= -->
+
+    <section class="dungeon-stats"
+             aria-label="Показатели проекта">
+
+      <div class="dungeon-stat">
+        <strong>5</strong>
+        <span>уровней подземелья</span>
+      </div>
+
+      <div class="dungeon-stat">
+        <strong>35</strong>
+        <span>максимальный балл</span>
+      </div>
+
+      <div class="dungeon-stat">
+        <strong>25%</strong>
+        <span>полное прохождение</span>
+      </div>
+
+      <div class="dungeon-stat">
+        <strong>1</strong>
+        <span>финальный босс</span>
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ПРОБЛЕМАТИКА
+         ========================================= -->
+
+    <section class="dungeon-section">
+
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Проблематика</p> -->
+        <h2>Зачем менять привычный экзамен?</h2>
+      </div>
+      <div class="dungeon-problem-grid">
+        <div class="dungeon-text">
+          <p>
+            Знание команд Linux ещё не означает умение
+            применять их на практике. Важно понимать,
+            какой инструмент выбрать, как интерпретировать
+            результат его работы и что делать,
+            если первоначальное решение не сработало.
+          </p>
+          <p>
+            Традиционный экзаменационный формат
+            не всегда позволяет раскрыть эти навыки.
+            Дополнительным фактором становится стресс,
+            способный влиять на результаты даже
+            хорошо подготовленных студентов.
+          </p>
+          <p>
+            Задача проекта заключалась в создании
+            среды, где для продвижения необходимо
+            исследовать окружение, применять полученные
+            знания и самостоятельно принимать решения.
+          </p>
+        </div>
+        <aside class="dungeon-insight">
+          <span class="dungeon-insight-label">
+            Предпосылка проекта
+          </span>
+          <strong>+32%</strong>
+          <p>
+            Рост количества практических работ,
+            выполненных в срок, после внедрения
+            интерактивных элементов в обучение.
+          </p>
+        </aside>
+      </div>
+      <blockquote class="dungeon-quote">
+        Проверять не только знание команд,
+        но и способность использовать их
+        в незнакомой ситуации.
+      </blockquote>
+    </section>
+
+
+    <!-- =========================================
+         КОНЦЕПЦИЯ ПОДЗЕМЕЛЬЯ
+         ========================================= -->
+
+    <section class="dungeon-section">
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Концепция</p> -->
+        <h2>Добро пожаловать в подземелье</h2>
+        <p>
+          Вдохновением послужила настольная ролевая
+          игра «Подземелья и драконы».
+          Вместо игрового поля — файловая система,
+          вместо инвентаря — доступные утилиты,
+          вместо заклинаний — команды Linux.
+        </p>
+      </div>
+      <!-- КАРТА ПЯТИ УРОВНЕЙ -->
+      <figure class="dungeon-figure">
+        <div class="dungeon-image-placeholder">
+          <span>02 / DUNGEON MAP</span>
+          <strong>Карта пяти уровней</strong>
+          <small>
+            Визуализация структуры подземелья
+          </small>
+        </div>
+        <!--
+        <img
+          src="../src/pic/dungeon/dungeon-map.png"
+          alt="Карта пяти уровней подземелья"
+          loading="lazy">
+        -->
+        <figcaption>
+          Пять уровней, объединённых общим
+          игровым сценарием.
+        </figcaption>
+      </figure>
+
+
+      <!-- ЛОГИКА ПРОХОЖДЕНИЯ -->
+
+      <div class="dungeon-route">
+        <article class="dungeon-route-item">
+          <span class="dungeon-route-number">
+            01
+          </span>
+          <h3>Вход в подземелье</h3>
+          <p>
+            Ориентация в Linux-среде
+            и базовая работа с терминалом.
+          </p>
+        </article>
+
+
+        <article class="dungeon-route-item">
+
+          <span class="dungeon-route-number">
+            02–04
+          </span>
+          <h3>Исследование</h3>
+          <p>
+            Файлы, процессы, архивы,
+            сети, ссылки, виртуализация и SQL.
+          </p>
+        </article>
+
+
+        <article class="dungeon-route-item">
+          <span class="dungeon-route-number">
+            05
+          </span>
+          <h3>Финальное испытание</h3>
+          <p>
+            Управление процессами
+            и завершение игрового сценария.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="dungeon-text dungeon-spaced-text">
+        <p>
+          Сложность определяется не количеством
+          введённых команд, а необходимостью понять
+          условия задачи и найти способ взаимодействия
+          с окружением.
+        </p>
+        <p>
+          Каждый этаж имеет собственное тематическое
+          оформление, созданное с помощью ASCII-графики.
+          При этом знакомство с правилами D&amp;D
+          не является обязательным условием
+          для прохождения экзамена.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ИГРОВЫЕ МЕХАНИКИ
+         ========================================= -->
+
+    <section class="dungeon-section">
+
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Игровые механики</p> -->
+        <h2>Магия — это команды</h2>
+
+        <p>
+          Каждый игровой элемент связан с определённой
+          технической механикой. Фэнтезийный сюжет
+          помогает представить абстрактные понятия
+          через знакомые образы.
+        </p>
+
+      </div>
+
+
+      <!-- ТЕРМИНАЛ -->
+
+      <figure class="dungeon-figure">
+
+        <div class="dungeon-terminal">
+
+          <div class="dungeon-terminal-bar">
+
+            <div class="dungeon-terminal-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+
+            <span>traveler — bash</span>
+
+          </div>
+
+          <div class="dungeon-terminal-body">
+
+<pre><code>====================================
+        DUNGEONS AND COMMANDS
+====================================
+
+Добро пожаловать, путешественник.
+
+Твой инвентарь — команды Linux.
+Твоя цель — последний этаж.
+
+[Traveler]$ <span class="dungeon-terminal-cursor">_</span></code></pre>
+
+          </div>
+
+        </div>
+
+        <!--
+        <img
+          src="../src/pic/dungeon/dungeon-terminal.png"
+          alt="Интерфейс экзаменационного терминала"
+          loading="lazy">
+        -->
+
+        <figcaption>
+          Иллюстрация идеи игрового интерфейса.
+        </figcaption>
+
+      </figure>
+
+
+      <!-- МИМИК -->
+
+      <article class="dungeon-mechanic">
+        <div class="dungeon-mechanic-image">
+          <div class="dungeon-image-placeholder">
+            <span>03 / MIMIC</span>
+            <strong>Мимик</strong>
+          </div>
+          <!--
+          <img
+            src="../src/pic/dungeon/dungeon-mimic.png"
+            alt="Мимик, замаскированный под архив"
+            loading="lazy">
+          -->
+
+        </div>
+
+        <div class="dungeon-mechanic-text">
+          <!-- <span class="dungeon-mechanic-label">
+            Файлы и архивы
+          </span> -->
+          <!-- <h3>Не доверяй расширению файла</h3> -->
+          <p>
+            Некоторые архивы в подземелье выполняют
+            роль мимиков — ловушек, способных отбросить
+            путешественника на предыдущие уровни.
+          </p>
+          <p>
+            Игровая ситуация обращает внимание
+            на необходимость исследовать объект,
+            прежде чем взаимодействовать с ним.
+          </p>
+          <!-- <div class="dungeon-mechanic-skill">
+            Навык: анализ файлов
+          </div> -->
+
+        </div>
+
+      </article>
+
+
+      <!-- ДРАКОН -->
+
+      <article class="dungeon-mechanic
+                      dungeon-mechanic-reverse">
+        <div class="dungeon-mechanic-image">
+          <div class="dungeon-image-placeholder">
+            <span>04 / FINAL BOSS</span>
+            <strong>Спящий дракон</strong>
+          </div>
+          <!--
+          <img
+            src="../src/pic/dungeon/dungeon-dragon.png"
+            alt="Дракон как игровой образ процесса Linux"
+            loading="lazy">
+          -->
+        </div>
+        <div class="dungeon-mechanic-text">
+          <!-- <span class="dungeon-mechanic-label">
+            Управление процессами
+          </span> -->
+          <!-- <h3>Как победить дракона?</h3> -->
+          <p>
+            Финальный босс представлен спящим
+            процессом Linux. Для завершения сценария
+            студенту необходимо применить знания
+            об управлении процессами.
+          </p>
+          <p>
+            Так финальная игровая цель становится
+            техническим заданием, а не условной
+            проверкой правильного ответа.
+          </p>
+          <!-- <div class="dungeon-mechanic-skill">
+            Навык: работа с процессами
+          </div> -->
+        </div>
+      </article>
+    </section>
+
+
+    <!-- =========================================
+         ТЕХНИЧЕСКАЯ РЕАЛИЗАЦИЯ
+         ========================================= -->
+
+    <section class="dungeon-section">
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Техническая реализация</p> -->
+        <h2>Что скрывается под капотом?</h2>
+        <p>
+          Для MVP была выбрана утилита Bubblewrap.
+          Она позволила организовать отдельное
+          экзаменационное окружение без необходимости
+          разворачивать полноценную контейнерную
+          инфраструктуру.
+        </p>
+
+      </div>
+
+
+      <!-- СХЕМА АРХИТЕКТУРЫ -->
+
+      <div class="dungeon-architecture">
+
+        <div class="dungeon-architecture-title">
+          Архитектура экзаменационной среды
+        </div>
+
+        <div class="dungeon-arch-node">
+
+          <strong>Пользователь Linux</strong>
+
+          <span>Авторизация студента</span>
+
+        </div>
+
+        <div class="dungeon-arch-arrow"
+             aria-hidden="true">↓</div>
+
+        <div class="dungeon-sandbox">
+
+          <div class="dungeon-sandbox-label">
+            BUBBLEWRAP / SANDBOX
+          </div>
+
+          <div class="dungeon-arch-node">
+
+            <strong>Bash</strong>
+
+            <span>Вход в подземелье</span>
+
+          </div>
+
+          <div class="dungeon-arch-arrow"
+               aria-hidden="true">↓</div>
+
+          <div class="dungeon-arch-node">
+
+            <strong>dungeon_bashrc</strong>
+
+            <span>Инициализация окружения</span>
+
+          </div>
+
+          <div class="dungeon-arch-arrow"
+               aria-hidden="true">↓</div>
+
+          <div class="dungeon-arch-components">
+
+            <div class="dungeon-arch-node">
+
+              <strong>command.sh</strong>
+              <span>Управление командами</span>
+
+            </div>
+
+            <div class="dungeon-arch-node">
+
+              <strong>engine.sh</strong>
+              <span>Игровая логика</span>
+
+            </div>
+
+            <div class="dungeon-arch-node">
+
+              <strong>state.env</strong>
+              <span>Состояние прохождения</span>
+
+            </div>
+
+            <div class="dungeon-arch-node">
+
+              <strong>check_progress.sh</strong>
+              <span>Учёт результатов</span>
+
+            </div>
+
+          </div>
+
+          <div class="dungeon-filesystem">
+
+            <strong>
+              Файловая система подземелья
+            </strong>
+
+            <span>
+              Директории, задания, утилиты,
+              библиотеки и права доступа
+            </span>
+
+          </div>
+
+        </div>
+
+        <p class="dungeon-architecture-caption">
+
+          Упрощённая функциональная схема компонентов.
+
+        </p>
+
+      </div>
+
+
+      <!-- ОПИСАНИЕ КОМПОНЕНТОВ -->
+      <!-- <div class="dungeon-component-grid">
+        <article class="dungeon-component">
+          <span>01 / INITIALIZATION</span>
+          <h3>dungeon_bashrc</h3>
+          <p>
+            Настройка командной строки,
+            загрузка сценария и подключение
+            управляющих компонентов.
+          </p>
+        </article>
+        <article class="dungeon-component">
+          <span>02 / COMMANDS</span>
+          <h3>command.sh</h3>
+          <p>
+            Управление доступностью игровых действий
+            через переопределение команд Bash.
+          </p>
+        </article>
+        <article class="dungeon-component">
+          <span>03 / ENGINE</span>
+          <h3>engine.sh</h3>
+          <p>
+            Проверка ответов, изменение состояния
+            и открытие новых возможностей.
+          </p>
+        </article>
+        <article class="dungeon-component">
+          <span>04 / STATE</span>
+          <h3>state.env</h3>
+          <p>
+            Хранение переменных, отражающих
+            текущий прогресс и доступные
+            участнику действия.
+          </p>
+        </article>
+      </div> -->
+
+
+
+      
+      <div class="dungeon-text dungeon-spaced-text">
+
+        <p>
+          Игровая логика отделена от механизма
+          изоляции окружения. Такой подход создаёт
+          основу для дальнейшего развития сценариев
+          и повторного использования компонентов.
+        </p>
+
+        <p>
+          Для развёртывания был подготовлен единый
+          установочный Bash-скрипт, автоматизирующий
+          создание файловой структуры, копирование
+          необходимых утилит и настройку прав доступа.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <section class="dungeon-section">
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Автоматизация оценки</p> -->
+        <h2>Прогресс путешественника</h2>
+        <p>
+          Для оценки знаний необходимо учитывать
+          не только факт завершения экзамена,
+          но и промежуточные достижения студента.
+        </p>
+      </div>
+      <div class="dungeon-progress-content">
+        <div class="dungeon-progress-visual">
+          <div class="dungeon-progress-title">
+            TRAVELER PROGRESS
+          </div>
+          <div class="dungeon-progress-score">
+            <strong>17</strong>
+            <span>/ 35 XP</span>
+          </div>
+          <div class="dungeon-progress-track"
+               role="progressbar"
+               aria-label="Пример экзаменационного результата"
+               aria-valuenow="17"
+               aria-valuemin="0"
+               aria-valuemax="35">
+            <div class="dungeon-progress-fill"></div>
+          </div>
+          <p>
+            Пример промежуточного результата
+          </p>
+        </div>
+        <div class="dungeon-text">
+          <p>
+            Выполненные условия фиксируются
+            в состоянии подземелья. Компонент
+            check_progress.sh используется
+            для учёта прогресса и подсчёта результатов.
+          </p>
+          <p>
+            Такой подход позволяет учитывать успешно
+            выполненные части задания, даже если
+            участник не добрался до финального уровня.
+          </p>
+        </div>
+      </div>
+
+
+      <!--
+      <figure class="dungeon-figure">
+
+        <img
+          src="../src/pic/dungeon/dungeon-progress.png"
+          alt="Система подсчёта результатов экзамена"
+          loading="lazy">
+
+        <figcaption>
+          Автоматизированный учёт результатов.
+        </figcaption>
+
+      </figure>
+      -->
+
+    </section>
+
+
+    <section class="dungeon-section">
+      <div class="dungeon-section-head">
+
+        <!-- <p class="eyebrow">Результаты проекта</p>
+        <h2>Подземелье пройдено?</h2> -->
+        <p>
+          Экзамен стал инструментом диагностики
+          практической подготовки студентов,
+          их самостоятельности и способности
+          ориентироваться в нестандартных условиях.
+        </p>
+      </div>
+
+      <div class="dungeon-results-grid">
+        <article class="dungeon-result">
+          <strong>70%+</strong>
+          <h3>Частичное прохождение</h3>
+          <p>
+            Более 70% студентов смогли
+            пройти экзамен частично.
+          </p>
+        </article>
+
+
+        <article class="dungeon-result">
+          <strong>25%</strong>
+          <h3>Полное прохождение</h3>
+          <p>
+            Четверть участников завершила
+            весь сценарий подземелья.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="dungeon-text dungeon-spaced-text">
+        <p>
+          Сильные студенты справлялись без подсказок,
+          а некоторые завершали экзамен раньше
+          установленного срока. Часть участников
+          даже после экзамена просила повторный доступ
+          к подземелью, чтобы закончить приключение.
+        </p>
+        <p>
+          Обратная связь показала интерес к игровому
+          формату и необходимость учитывать разный
+          уровень подготовки. Для дальнейшего развития
+          проекта это создаёт возможность пересматривать
+          сложность задач и систему предоставления подсказок.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         МОЙ ВКЛАД
+         ========================================= -->
+
+    <section class="dungeon-section">
+      <div class="dungeon-section-head">
+        <!-- <p class="eyebrow">Мой вклад</p> -->
+        <h2>От идеи до реализации</h2>
+        <p>
+          В рамках проекта я объединил образовательное
+          проектирование, техническую разработку
+          и визуальное оформление.
+        </p>
+      </div>
+
+      <div class="dungeon-role-list">
+        <article class="dungeon-role-item">
+          <span>01</span>
+          <div>
+            <h3>Образовательное проектирование</h3>
+            <p>
+              Определение проверяемых компетенций
+              и проектирование практического сценария.
+            </p>
+          </div>
+        </article>
+
+
+        <article class="dungeon-role-item">
+          <span>02</span>
+          <div>
+            <h3>Геймификация</h3>
+            <p>
+              Проработка сюжета, игровых механик,
+              последовательности испытаний
+              и взаимодействия с окружением.
+            </p>
+          </div>
+        </article>
+
+
+        <article class="dungeon-role-item">
+          <span>03</span>
+          <div>
+            <h3>Техническая реализация</h3>
+            <p>
+              Работа с архитектурой экзаменационной
+              среды, файловой структурой,
+              Bash-скриптами и автоматизацией.
+            </p>
+          </div>
+        </article>
+
+
+        <article class="dungeon-role-item">
+          <span>04</span>
+          <div>
+            <h3>Визуальная коммуникация</h3>
+            <p>
+              Разработка тематического оформления
+              терминала и текстово-визуальных
+              элементов игрового сценария.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         ФИНАЛЬНЫЙ БЛОК
+         ========================================= -->
+
+    <section class="dungeon-finale">
+
+      <span class="dungeon-finale-label">
+        QUEST COMPLETE
+      </span>
+
+      <h2>
+        Любопытство —<br>
+        главный способ учиться.
+      </h2>
+
+      <p>
+        Подробнее о концепции, технической реализации
+        и опыте проведения экзамена —
+        в статье на Хабре.
+      </p>
+
+      <a class="dungeon-habr-link"
+         href="https://habr.com/ru/companies/ctsg/articles/1005594/"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Читать статью на Хабре ↗
+
+      </a>
+
+    </section>
+
+
+    <a class="back-link dungeon-back-bottom"
+       href="../index.html#projects">
+
+      ← Назад к проектам
+
+    </a>
+
+  </main>
+
+</body>
+</html>

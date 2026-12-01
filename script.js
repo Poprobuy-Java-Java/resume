@@ -62,6 +62,12 @@ projects: [
     description: "Спроектировал и реализовал изолированное пятиэтажное Bash-подземелье для закрепления темы Linux на промежуточном экзамене учебного центра.",
     link: "pages/dungeon.html"
 
+  },
+    {
+    type: "Преподавание",
+    title: "Информационные технологии",
+    description: "Преподаю в вузе профильную дисциплину для студентов направления «Информационная безопасность». Разработал авторский цикл лекций, учебные материалы и интерактивные задания.",
+    link: "pages/university.html"
   }
 ],
 
@@ -349,7 +355,7 @@ revealElements.forEach(element => {
 });
 
 const parallaxElements = document.querySelectorAll(
-  ".hero-card, .project-card"
+  ".hero-card"
 );
 
 parallaxElements.forEach(element => {
@@ -395,3 +401,276 @@ document.querySelectorAll(".skill-card").forEach(card => {
     }, 500);
   });
 });
+
+
+
+/* =========================================================
+   СЛАЙДЕР ПРОЕКТОВ
+   ========================================================= */
+
+const projectsTrack = document.querySelector("#projectsGrid");
+const projectsPrev = document.querySelector("#projectsPrev");
+const projectsNext = document.querySelector("#projectsNext");
+const projectsDots = document.querySelector("#projectsDots");
+
+
+if (
+  projectsTrack &&
+  projectsPrev &&
+  projectsNext &&
+  projectsDots
+) {
+
+  const projectCards = Array.from(
+    projectsTrack.querySelectorAll(".project-card")
+  );
+
+  let projectPositions = [];
+  let projectDots = [];
+  let currentProjectIndex = 0;
+
+
+  /* =======================================================
+     Определение доступных позиций прокрутки
+     ======================================================= */
+
+  function calculateProjectPositions() {
+
+    if (!projectCards.length) {
+      return [];
+    }
+
+    const maxScroll = Math.max(
+      0,
+      projectsTrack.scrollWidth - projectsTrack.clientWidth
+    );
+
+    const firstOffset = projectCards[0].offsetLeft;
+
+    const positions = projectCards.map(card => {
+
+      return Math.min(
+        maxScroll,
+        card.offsetLeft - firstOffset
+      );
+
+    });
+
+    return positions.filter((position, index) => {
+
+      return index === 0 ||
+        position - positions[index - 1] > 2;
+
+    });
+
+  }
+
+
+  /* =======================================================
+     Создание индикаторов
+     ======================================================= */
+
+  function createProjectDots() {
+
+    projectsDots.innerHTML = "";
+
+    projectDots = projectPositions.map((_, index) => {
+
+      const dot = document.createElement("button");
+
+      dot.type = "button";
+      dot.className = "projects-slider-dot";
+
+      dot.setAttribute(
+        "aria-label",
+        `Позиция слайдера ${index + 1}`
+      );
+
+      dot.addEventListener("click", () => {
+
+        scrollToProject(index);
+
+      });
+
+      projectsDots.appendChild(dot);
+
+      return dot;
+
+    });
+
+    projectsDots.hidden = projectPositions.length <= 1;
+
+  }
+
+
+  /* =======================================================
+     Переключение слайдера
+     ======================================================= */
+
+  function scrollToProject(index) {
+
+    if (!projectPositions.length) {
+      return;
+    }
+
+    const targetIndex = Math.max(
+      0,
+      Math.min(index, projectPositions.length - 1)
+    );
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    projectsTrack.scrollTo({
+
+      left: projectPositions[targetIndex],
+
+      behavior: reducedMotion ? "auto" : "smooth"
+
+    });
+
+  }
+
+
+  /* =======================================================
+     Обновление активной позиции
+     ======================================================= */
+
+  function updateProjectSlider() {
+
+    const scrollPosition = projectsTrack.scrollLeft;
+
+    currentProjectIndex = 0;
+
+    projectPositions.forEach((position, index) => {
+
+      const currentDistance = Math.abs(
+        scrollPosition -
+        projectPositions[currentProjectIndex]
+      );
+
+      const newDistance = Math.abs(
+        scrollPosition - position
+      );
+
+      if (newDistance < currentDistance) {
+
+        currentProjectIndex = index;
+
+      }
+
+    });
+
+
+    /* Обновляем индикаторы */
+
+    projectDots.forEach((dot, index) => {
+
+      const isActive = index === currentProjectIndex;
+
+      dot.classList.toggle(
+        "is-active",
+        isActive
+      );
+
+      if (isActive) {
+
+        dot.setAttribute("aria-current", "true");
+
+      } else {
+
+        dot.removeAttribute("aria-current");
+
+      }
+
+    });
+
+
+    /* Обновляем доступность стрелок */
+
+    projectsPrev.disabled =
+      currentProjectIndex === 0;
+
+    projectsNext.disabled =
+      currentProjectIndex >= projectPositions.length - 1;
+
+  }
+
+
+  /* =======================================================
+     Пересчёт при изменении размеров экрана
+     ======================================================= */
+
+  function refreshProjectSlider() {
+
+    projectPositions = calculateProjectPositions();
+
+    if (projectDots.length !== projectPositions.length) {
+
+      createProjectDots();
+
+    }
+
+    updateProjectSlider();
+
+  }
+
+
+  /* =======================================================
+     Обработчики кнопок
+     ======================================================= */
+
+  projectsNext.addEventListener("click", () => {
+
+    scrollToProject(currentProjectIndex + 1);
+
+  });
+
+  projectsPrev.addEventListener("click", () => {
+
+    scrollToProject(currentProjectIndex - 1);
+
+  });
+
+
+  /* Обновление при ручной прокрутке */
+
+  projectsTrack.addEventListener(
+
+    "scroll",
+
+    updateProjectSlider,
+
+    { passive: true }
+
+  );
+
+
+  /* Отслеживание размера контейнера */
+
+  if ("ResizeObserver" in window) {
+
+    const projectsResizeObserver = new ResizeObserver(
+
+      refreshProjectSlider
+
+    );
+
+    projectsResizeObserver.observe(projectsTrack);
+
+  } else {
+
+    window.addEventListener(
+      "resize",
+      refreshProjectSlider
+    );
+
+  }
+
+
+  /* Первоначальная инициализация */
+
+  refreshProjectSlider();
+
+}

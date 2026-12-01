@@ -168,7 +168,7 @@
 
 <section class="section" id="education">
   <div class="section-head">
-    <p class="eyebrow">Бакалавр</p>
+    <!-- <p class="eyebrow">Бакалавр</p> -->
     <h2>Образование</h2>
   </div>
 
@@ -186,14 +186,68 @@
 </section>
 
 
-
 <!-- Projects -->
 <section class="section" id="projects">
-  <div class="section-head">
-    <!-- <p class="eyebrow">Немного конкретнее</p> -->
-    <h2>Проекты</h2>
+  <div class="section-head projects-section-head">
+    <div>
+      <!-- <p class="eyebrow">Немного конкретнее</p> -->
+      <h2>Проекты</h2>
+    </div>
+
+    <!-- Стрелки переключения -->
+<div class="projects-slider-controls">
+
+  <button
+    class="projects-slider-btn"
+    id="projectsPrev"
+    type="button"
+    aria-label="Предыдущий проект">
+
+    <svg class="projects-arrow arrow-left"
+         viewBox="0 0 567 567"
+         aria-hidden="true">
+
+      <path d="M516.838 255.758C538.445 267.493 538.445 298.507 516.838 310.242L120.044 525.732C99.3882 536.95 74.25 521.996 74.25 498.49L74.25 67.5101C74.25 44.0044 99.3883 29.0502 120.044 40.2681L516.838 255.758Z"
+            fill="currentColor"/>
+
+    </svg>
+
+  </button>
+
+  <button
+    class="projects-slider-btn"
+    id="projectsNext"
+    type="button"
+    aria-label="Следующий проект">
+
+    <svg class="projects-arrow arrow-right"
+         viewBox="0 0 567 567"
+         aria-hidden="true">
+
+      <path d="M516.838 255.758C538.445 267.493 538.445 298.507 516.838 310.242L120.044 525.732C99.3882 536.95 74.25 521.996 74.25 498.49L74.25 67.5101C74.25 44.0044 99.3883 29.0502 120.044 40.2681L516.838 255.758Z"
+            fill="currentColor"/>
+
+    </svg>
+
+  </button>
+
+</div>
   </div>
-<div class="project-grid" id="projectsGrid"></div>
+  <!-- Слайдер проектов -->
+  <div class="projects-slider">
+    <div
+      class="project-grid"
+      id="projectsGrid"
+      role="region"
+      aria-label="Карточки проектов"
+      tabindex="0">
+    </div>
+  </div>
+  <!-- Индикаторы переключения -->
+  <div
+    class="projects-slider-dots"
+    id="projectsDots">
+  </div>
 </section>
 
 

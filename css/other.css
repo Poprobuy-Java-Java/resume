@@ -172,3 +172,329 @@
 .project-stats span {
   font-size: 15px;
 }
+
+
+/* =========================================================
+   СЛАЙДЕР ПРОЕКТОВ
+   ========================================================= */
+
+
+/* Заголовок раздела и кнопки */
+
+.projects-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+
+/* =========================================================
+   Кнопки переключения
+   ========================================================= */
+
+.projects-slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projects-slider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+
+  padding: 0;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: #ffffff;
+  color: var(--accent);
+
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.projects-slider-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+
+  box-shadow: 0 8px 24px rgba(217, 5, 96, 0.18);
+}
+
+.projects-slider-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.projects-slider-btn:disabled {
+  color: #aeb8c5;
+  background: var(--bg-soft);
+
+  opacity: 0.65;
+  cursor: default;
+}
+
+
+/* =========================================================
+   Контейнер слайдера
+   ========================================================= */
+
+.projects-slider {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   Горизонтальная сетка карточек
+   ========================================================= */
+
+.projects-slider .project-grid {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: none;
+  grid-auto-flow: column;
+
+  /* Три карточки на экране */
+
+  grid-auto-columns: calc((100% - 36px) / 3);
+
+  gap: 18px;
+  align-items: stretch;
+
+  padding: 8px;
+  margin: -8px;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+
+  overscroll-behavior-x: contain;
+
+  scrollbar-width: none;
+}
+
+.projects-slider .project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================================
+   Карточки внутри слайдера
+   ========================================================= */
+
+.projects-slider .project-card {
+  min-width: 0;
+
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-slider .project-card:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--accent);
+
+  box-shadow: 0 5px 16px rgba(43, 47, 54, 0.08);
+}
+
+
+/* Ссылки всегда находятся внизу карточек */
+
+.projects-slider .project-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* =========================================================
+   Индикаторы слайдера
+   ========================================================= */
+
+.projects-slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 26px;
+}
+
+.projects-slider-dot {
+  position: relative;
+
+  width: 17px;
+  height: 28px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: width 0.25s ease;
+}
+
+.projects-slider-dot::before {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 4px;
+  right: 4px;
+
+  height: 9px;
+
+  border-radius: 999px;
+  background: #c8d2e0;
+
+  transform: translateY(-50%);
+
+  transition: background 0.25s ease;
+}
+
+.projects-slider-dot:hover::before {
+  background: var(--muted);
+}
+
+.projects-slider-dot.is-active {
+  width: 36px;
+}
+
+.projects-slider-dot.is-active::before {
+  background: var(--accent);
+}
+
+
+/* =========================================================
+   Навигация с клавиатуры
+   ========================================================= */
+
+.projects-slider-btn:focus-visible,
+.projects-slider-dot:focus-visible,
+.projects-slider .project-grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   Адаптация — планшеты
+   Две карточки на экране
+   ========================================================= */
+
+@media (max-width: 860px) {
+
+  .projects-slider .project-grid {
+    grid-auto-columns: calc((100% - 18px) / 2);
+  }
+
+  .projects-slider-btn {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+
+    border-radius: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   Адаптация — мобильные устройства
+   Одна карточка на экране
+   ========================================================= */
+
+@media (max-width: 580px) {
+
+  .projects-slider .project-grid {
+    grid-auto-columns: 100%;
+  }
+
+  .projects-section-head {
+    gap: 12px;
+  }
+
+  .projects-slider-controls {
+    gap: 6px;
+  }
+
+  .projects-slider-btn {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+  }
+
+  .projects-slider .project-card {
+    padding: 70px 26px 26px;
+  }
+
+}
+
+
+/* =========================================================
+   Отключение анимации по настройкам пользователя
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .projects-slider-btn,
+  .projects-slider-dot,
+  .projects-slider-dot::before,
+  .projects-slider .project-card {
+    transition: none;
+  }
+
+  .projects-slider .project-card:hover,
+  .projects-slider-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+}
+
+/* SVG-иконки переключения проектов */
+
+/* SVG-иконки переключения проектов */
+
+.projects-arrow {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  fill: currentColor;
+
+  transition: fill 0.25s ease;
+}
+
+.projects-arrow.arrow-left {
+  transform: rotate(180deg);
+}
