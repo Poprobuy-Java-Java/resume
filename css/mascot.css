@@ -361,3 +361,229 @@
   }
 }
 /* КОНЕЦ ВАФЛИ */
+
+/* =========================================================
+   Дополнение блока архетипов
+   ========================================================= */
+
+.avatar-archetypes-conclusion {
+  margin-top: 40px;
+  max-width: 1060px;
+}
+
+
+/* =========================================================
+   Общие стили новых секций страницы маскота
+   ========================================================= */
+
+.avatar-moodboard,
+.avatar-emotions,
+.avatar-example {
+  margin-top: 96px;
+}
+
+.avatar-section-head {
+  max-width: 1060px;
+}
+
+.avatar-section-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.avatar-section-head p {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   Общие текстовые блоки
+   ========================================================= */
+
+.avatar-archetypes-conclusion,
+.avatar-moodboard-text,
+.avatar-emotions-conclusion,
+.avatar-example-text {
+  display: grid;
+  gap: 18px;
+}
+
+.avatar-archetypes-conclusion p,
+.avatar-moodboard-text p,
+.avatar-emotions-conclusion p,
+.avatar-example-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   Мудборд
+   ========================================================= */
+
+.avatar-moodboard-image {
+  width: 100%;
+  margin-top: 42px;
+}
+
+.avatar-moodboard-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.avatar-moodboard-text {
+  margin-top: 38px;
+  max-width: 1060px;
+}
+
+
+/* =========================================================
+   Матрица эмоций
+   ========================================================= */
+
+.avatar-emotions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+  margin-top: 48px;
+}
+
+.avatar-emotion {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.avatar-emotion img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.avatar-emotion-text h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.avatar-emotion-text p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.avatar-emotions-conclusion {
+  margin-top: 42px;
+  max-width: 1060px;
+}
+
+
+/* =========================================================
+   Пример использования персонажа
+   ========================================================= */
+
+.avatar-example-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.avatar-example-task,
+.avatar-example-character {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.avatar-example-content img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.avatar-example-text {
+  max-width: 1060px;
+  margin-top: 42px;
+}
+
+
+/* =========================================================
+   Адаптация новых секций
+   ========================================================= */
+
+@media (max-width: 860px) {
+
+  .avatar-moodboard,
+  .avatar-emotions,
+  .avatar-example {
+    margin-top: 64px;
+  }
+
+  .avatar-emotions-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .avatar-emotion {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .avatar-example-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .avatar-example-content img {
+    max-height: 340px;
+  }
+
+  .avatar-moodboard-image,
+  .avatar-emotions-grid,
+  .avatar-example-content {
+    margin-top: 28px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .avatar-emotion {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .avatar-emotion-text h3 {
+    font-size: 18px;
+  }
+
+  .avatar-emotion-text p {
+    font-size: 14px;
+  }
+
+  .avatar-section-head p {
+    font-size: 16px;
+  }
+
+}
