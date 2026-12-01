@@ -1,3 +1,5 @@
+/* Информация в первом блоке сайта */
+
 .hero {
   min-height: calc(100vh - 140px);
   display: grid;

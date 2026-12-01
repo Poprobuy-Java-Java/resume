@@ -1,3 +1,5 @@
+/* Плашки в верхней части сайта */
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
