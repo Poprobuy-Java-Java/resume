@@ -63,6 +63,9 @@
 
   display: flex;
   flex-direction: column;
+
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .project-type {
@@ -394,7 +397,8 @@
 
 .projects-slider-btn:focus-visible,
 .projects-slider-dot:focus-visible,
-.projects-slider .project-grid:focus-visible {
+.projects-slider .project-grid:focus-visible,
+.project-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -497,4 +501,87 @@
 
 .projects-arrow.arrow-left {
   transform: rotate(180deg);
+}
+
+
+/* ТЕСТ */
+/* Темное оформление карточек проектов */
+/* =========================================================
+   ТЕСТ — ИНДИВИДУАЛЬНЫЕ ЦВЕТА ПРОЕКТОВ
+   ========================================================= */
+
+/* Общие цвета текста */
+
+.project-card {
+  background: var(--card-bg);
+  border-color: var(--card-bg);
+  color: #FFFFFF;
+}
+
+.project-card h3 {
+  color: #FFFFFF;
+}
+
+.project-card p {
+  color: var(--card-text);
+}
+
+.project-card .project-type {
+  background: var(--card-badge);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.project-card .project-link {
+  color: var(--card-accent);
+
+  transition: color 0.25s ease;
+}
+
+.project-card:hover .project-link {
+  color: #FFFFFF;
+}
+
+.projects-slider .project-card:hover {
+  border-color: var(--card-accent);
+}
+
+
+/* 01 — SQL расследование */
+
+.project-card:nth-child(1) {
+  --card-bg: #3D4B60;
+  --card-badge: #56657A;
+  --card-text: #E1E8F1;
+  --card-accent: #BDD3EA;
+}
+
+
+/* 02 — Эля */
+
+.project-card:nth-child(2) {
+  --card-bg: #507849;
+  --card-badge: #BF4828;
+  --card-text: #E6EFE1;
+  --card-accent: #FFD3B6;
+}
+
+
+/* 03 — Подземелья и команды */
+
+.project-card:nth-child(3) {
+  --card-bg: #2B2F36;
+  --card-badge: #454B55;
+  --card-text: #C5CCD6;
+  --card-accent: #FF579D;
+}
+
+
+/* 04 — Преподавание */
+
+.project-card:nth-child(4) {
+  --card-bg: #10243A;
+  --card-badge: #1D3A59;
+  --card-text: #D6E2EE;
+  --card-accent: #8FC5F5;
 }

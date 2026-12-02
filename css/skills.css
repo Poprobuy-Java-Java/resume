@@ -1,95 +1,191 @@
-#skills {
-   scroll-margin-top: 100px;
+.competency-matrix {
+  width: 100%;
+
+  border-top: 1px solid var(--line);
 }
 
-.skill-grid {
-  grid-template-columns: repeat(4, 1fr);
-  /* Прицел */
-  cursor: url("../src/cursors/cursor.png") 16 16, pointer;
+
+/* =========================================================
+   Горизонтальная строка компетенций
+   ========================================================= */
+
+.competency-row {
+  display: grid;
+
+  grid-template-columns:
+    44px
+    minmax(0, 250px)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: 20px;
+
+  padding: 28px 0;
+
+  border-bottom: 1px solid var(--line);
 }
 
-.skill-card {
-  padding: 18px 20px;
-  font-size: 17px;
-  font-weight: 600;
-  text-align: center;
-  border-radius: 14px;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
+
+/* =========================================================
+   Нумерация категорий
+   ========================================================= */
+
+.competency-number {
+  padding-top: 4px;
+
+  color: var(--accent);
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  font-variant-numeric: tabular-nums;
 }
 
-/* Выстрел */
-.skill-card {
-  position: relative;
-  overflow: hidden;
+
+/* =========================================================
+   Название категории
+   ========================================================= */
+
+.competency-title {
+  min-width: 0;
+  margin: 0;
+  padding-top: 2px;
+
+  color: var(--text);
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+
+  overflow-wrap: anywhere;
 }
 
-.skill-card.is-shot {
-  animation: skillShot 0.22s ease;
+
+/* =========================================================
+   Контейнер тегов
+   ========================================================= */
+
+.competency-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+
+  gap: 8px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
 }
 
-.shot-mark {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+
+/* =========================================================
+   Отдельная компетенция
+   ========================================================= */
+
+.competency-tags li {
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 12px;
+
+  border-radius: 8px;
+
+  background: #F0F4FA;
+
+  color: var(--text);
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
 
-.shot-mark::before,
-.shot-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  animation: shotPulse 0.45s ease-out forwards;
-}
 
-.shot-mark::after {
-  inset: 5px;
-  background: var(--accent);
-  border: 0;
-  animation: shotDot 0.45s ease-out forwards;
-}
+/* =========================================================
+   Адаптация — планшеты
+   ========================================================= */
 
-@keyframes skillShot {
-  0% {
-    transform: scale(1);
+@media (max-width: 900px) {
+
+  .competency-row {
+    grid-template-columns:
+      30px
+      minmax(0, 200px)
+      minmax(0, 1fr);
+
+    gap: 16px;
   }
 
-  45% {
-    transform: scale(0.96);
+  .competency-title {
+    font-size: 17px;
   }
 
-  100% {
-    transform: scale(1);
+  .competency-tags li {
+    font-size: 13px;
   }
+
 }
 
-@keyframes shotPulse {
-  0% {
-    opacity: 1;
-    transform: scale(0.4);
+
+/* =========================================================
+   Адаптация — мобильные устройства
+   ========================================================= */
+
+@media (max-width: 680px) {
+
+  .competency-row {
+    grid-template-columns:
+      30px
+      minmax(0, 1fr);
+
+    gap: 12px;
+
+    padding: 24px 0;
   }
 
-  100% {
-    opacity: 0;
-    transform: scale(2.4);
+  .competency-number {
+    grid-column: 1;
+    grid-row: 1;
   }
+
+  .competency-title {
+    grid-column: 2;
+    grid-row: 1;
+
+    font-size: 18px;
+  }
+
+  .competency-tags {
+    grid-column: 2;
+    grid-row: 2;
+
+    gap: 6px;
+  }
+
+  .competency-tags li {
+    padding: 6px 10px;
+
+    font-size: 13px;
+
+    border-radius: 6px;
+  }
+
 }
 
-@keyframes shotDot {
-  0% {
-    opacity: 1;
-    transform: scale(1);
+
+/* =========================================================
+   Адаптация — небольшие экраны
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .competency-tags {
+    grid-column: 1 / -1;
   }
 
-  100% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
 }
-/* конец выстрела */

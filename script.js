@@ -1,24 +1,4 @@
 const portfolio = {
-  skills: [
-    "Linux",
-    "Bash",
-    "VMware",
-    "PostgreSQL",
-    "SQL",
-    "Git",
-    "Wireshark",
-    "Cisco Packet Tracer",
-    "Figma",
-    "Tilda",
-    "Adobe Photoshop",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "Moodle",
-    "Kanban",
-    "Jira",
-    "ИБ"
-  ],
 
  education: [
   {
@@ -72,43 +52,114 @@ projects: [
 ],
 
 experience: [
-    {
-    company: "ООО \"КРОССТЕХ СОЛЮШНС ГРУПП\"",
-    period: "2023 — настоящее время",
-    role: "Старший специалист группы внешнего обучения и сертификации",
-        responsibilities: [
-      "Проектирование и разработка образовательных программ, курсов и учебных материалов.",
-      "Организация обучения студентов, стажеров и партнеров компании.",
-      "Администрирование и развитие LMS-платформы.",
-      "Проведение лекций, мастер-классов, тренингов и хакатонов.",
-      "Онбординг новых сотрудников.",
-      "Координация работы учебных центров",
-      "Обратная связь и консультации со студентами учебного центра",
-      "Подготовка документации для аккредитации IT-компании."
-    ],
-    achievements: [
-      "Спроектировал и внедрил ролевую модель на LMS-платформе, переработал интерфейс и верстку курсов, что привело к росту активной внутренней аудутории и возможности продажи курсов на внешний рынок.",
-      "Спроектировал и реализовал образовательную программу полного цикла для научно-исследовательского центра на базе института: базовый модуль по ключевым IT-навыкам и трех специализированных траекторий подготовки - QA, Аудит ИБ, Инженер внедрения. Увеличил набор в учебный центр и повысил качество знаний выпущенных студентов.",
-      "Внедрил CTF продуктового хакатона для MVP-решений компании: повышение вовлечённости студентов учебного центра в 3 раза, выявление нескольких критических дефектов продукта, увеличение тестового покрытия.",
-      "Увеличил количество образовательных партнеров компании в рамках подготовки к аккредитации в 3 раза."
-    ]
-  },
+
   {
-    company: "АО \"НПО \"ЭШЕЛОН\"",
-    period: "13.04.2023 — 07.08.2023",
-    role: "Специалист департамента сертификации и тестирования",
+    company: "ГАРДА ТЕХ СОЛЮШНС ГРУПП",
+    period: "Август 2023 — настоящее время",
+    role: "Старший специалист отдела внешнего обучения и сертификации",
+
     responsibilities: [
-      "Проведение код ревью исходных файлов и сборки продукта.",
-      "Участие в статическом тестировании продуктов.",
-      "Подготовка документация и отчетов по итогам тестирования.",
-      "Участие в разработке Моделей угроз."
+
+      "Организация и проведение обучения студентов научно-исследовательских центров на базе образовательных организаций-партнёров.",
+
+      "Разработка образовательных программ, учебных курсов, методических материалов и инструкций по продуктам и технологиям компании.",
+
+      "Проведение продуктового обучения и первичной адаптации стажёров компании.",
+
+      "Администрирование и развитие LMS-платформы, сопровождение и актуализация образовательного контента.",
+
+      "Проведение лекций, мастер-классов и тренингов для партнёров и студентов в очном и дистанционном форматах.",
+
+      "Организация и проведение хакатонов по продуктам и технологиям компании.",
+
+      "Координация деятельности сотрудников учебных центров.",
+
+      "Организация мероприятий по обеспечению соответствия компании требованиям Минцифры России в части ИТ-аккредитации.",
+
+      "Курирование научно-исследовательских работ студентов по продуктам и технологиям компании."
+
     ],
+
     achievements: [
-      "Изучил методику анализа уязвимостей и НДВ.",
-      "Получил практический опыт подготовки сертификационной документации.",
-      "Работал с нормативной базой и процессами сертификации со стороны лаборатории."
+
+      "Спроектировал и внедрил ролевую модель LMS-платформы, переработал пользовательский интерфейс и вёрстку учебных курсов, обеспечив рост ежемесячной активной внутренней аудитории с 10 до 90–100 пользователей.",
+
+      "Спроектировал и реализовал образовательную программу полного цикла для научно-исследовательского центра на базе института, включающую базовый модуль по ключевым ИТ-компетенциям и три специализированные траектории подготовки: тестирование ПО (QA), аудит информационной безопасности и инженерное внедрение ИТ-решений.",
+
+      "Разработал и внедрил формат продуктовых хакатонов на основе CTF для тестирования MVP-решений компании. Обеспечил трёхкратный рост вовлечённости студентов, выявление ряда критических дефектов и расширение тестового покрытия продуктов."
+
     ]
+
+  },
+
+
+  {
+    company: "Российский государственный гуманитарный университет",
+    period: "Октябрь 2026 — настоящее время",
+    role: "Преподаватель дисциплины «Информационные технологии»",
+
+    responsibilities: [
+
+      "Преподавание дисциплины «Информационные технологии» для студентов направления подготовки «Информационная безопасность».",
+
+      "Разработка учебно-методических материалов, лекционных презентаций, практических и самостоятельных заданий.",
+
+      "Проведение лекционных и семинарских занятий.",
+
+      "Проверка учебных работ и оценка результатов освоения дисциплины.",
+
+      "Консультирование студентов по изучаемым темам и профессиональным направлениям в сфере ИТ и информационной безопасности.",
+
+      "Анализ и актуализация содержания дисциплины с учётом современных отраслевых требований и технологий."
+
+    ],
+
+    achievements: [
+
+      "Переработал содержание рабочей программы дисциплины и подготовил предложения по её актуализации, направленные на формирование востребованных ИТ-компетенций, усиление практической составляющей и профессиональную ориентацию студентов.",
+
+      "С нуля разработал авторский цикл лекций по дисциплине «Информационные технологии», включая презентационные материалы, сценарии занятий, практические примеры и интерактивные задания.",
+
+      "Обеспечил устойчивую посещаемость лекционных занятий на уровне 80% без применения системы начисления баллов за посещение."
+
+    ]
+
+  },
+
+
+  {
+    company: "НПО «Эшелон»",
+    period: "Апрель 2023 — август 2023",
+    role: "Специалист департамента сертификации и тестирования",
+
+    responsibilities: [
+
+      "Проведение анализа исходного кода и файлов сборки программных продуктов.",
+
+      "Участие в статическом тестировании программных продуктов.",
+
+      "Подготовка технической документации и отчётов по итогам тестирования.",
+
+      "Участие в разработке моделей угроз информационной безопасности.",
+
+      "Взаимодействие с заказчиками в рамках процессов тестирования и сертификации.",
+
+      "Разработка инструкций и внутренней документации."
+
+    ],
+
+    achievements: [
+
+      "Освоил методики анализа уязвимостей и недекларированных возможностей (НДВ).",
+
+      "Получил практический опыт подготовки сертификационной документации.",
+
+      "Получил опыт работы с нормативной базой и процессами сертификации средств защиты информации со стороны испытательной лаборатории."
+
+    ]
+
   }
+
 ],
 
   publications: [
@@ -151,31 +202,27 @@ experience: [
   ]
 };
 
-const skillsGrid = document.querySelector("#skillsGrid");
 const projectsGrid = document.querySelector("#projectsGrid");
 const publicationsList = document.querySelector("#publicationsList");
 const experienceList = document.querySelector("#experienceList");
 const educationTimeline = document.querySelector("#educationTimeline");
 
-skillsGrid.innerHTML = portfolio.skills
-  .map(skill => `<article class="skill-card">${skill}</article>`)
-  .join("");
 
 projectsGrid.innerHTML = portfolio.projects
   .map(project => `
-    <article class="project-card">
+    <a class="project-card" href="${project.link}">
       <span class="project-type">${project.type}</span>
       <h3>${project.title}</h3>
       <p>${project.description}</p>
-      
-      <a class="project-link" href="${project.link}">
-         Подробнее →
-      </a>
-   
 
-    </article>
+      <span class="project-link">
+         Подробнее →
+      </span>
+
+    </a>
   `)
   .join("");
+
 
 
 educationTimeline.innerHTML = portfolio.education
@@ -241,11 +288,10 @@ experienceList.innerHTML = portfolio.experience
   .join("");
 
 
-  document.querySelectorAll(".experience-item").forEach(item => {
-  const summary = item.querySelector("summary");
+document.querySelectorAll(".experience-item").forEach(item => {
   const content = item.querySelector(".experience-details");
 
-  summary.addEventListener("click", event => {
+  item.addEventListener("click", event => {
     event.preventDefault();
 
     if (item.classList.contains("is-open")) {
@@ -377,30 +423,30 @@ parallaxElements.forEach(element => {
 // конец паралакса
 
 // выстрел
-document.querySelectorAll(".skill-card").forEach(card => {
-  card.addEventListener("click", event => {
-    const rect = card.getBoundingClientRect();
+// document.querySelectorAll(".skill-card").forEach(card => {
+//   card.addEventListener("click", event => {
+//     const rect = card.getBoundingClientRect();
 
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+//     const x = event.clientX - rect.left;
+//     const y = event.clientY - rect.top;
 
-    const shot = document.createElement("span");
-    shot.className = "shot-mark";
-    shot.style.left = `${x}px`;
-    shot.style.top = `${y}px`;
+//     const shot = document.createElement("span");
+//     shot.className = "shot-mark";
+//     shot.style.left = `${x}px`;
+//     shot.style.top = `${y}px`;
 
-    card.appendChild(shot);
+//     card.appendChild(shot);
 
-    card.classList.remove("is-shot");
-    void card.offsetWidth;
-    card.classList.add("is-shot");
+//     card.classList.remove("is-shot");
+//     void card.offsetWidth;
+//     card.classList.add("is-shot");
 
-    setTimeout(() => {
-      shot.remove();
-      card.classList.remove("is-shot");
-    }, 500);
-  });
-});
+//     setTimeout(() => {
+//       shot.remove();
+//       card.classList.remove("is-shot");
+//     }, 500);
+//   });
+// });
 
 
 
@@ -674,3 +720,110 @@ if (
   refreshProjectSlider();
 
 }
+/* =========================================================
+   КОПИРОВАНИЕ КОНТАКТОВ
+   ========================================================= */
+
+const contactCopyButtons = document.querySelectorAll(".contact-copy");
+const copyToast = document.querySelector("#copyToast");
+
+let copyToastTimer;
+
+
+/* Копирование в буфер обмена */
+
+async function copyContact(value) {
+
+  // Основной способ
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch (error) {
+      // Используем резервный способ
+    }
+
+  }
+
+  // Резервный способ для локального запуска
+
+  const textarea = document.createElement("textarea");
+  const previousFocus = document.activeElement;
+
+  textarea.value = value;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+
+  textarea.setAttribute("readonly", "");
+
+  document.body.appendChild(textarea);
+
+  textarea.select();
+  textarea.setSelectionRange(0, textarea.value.length);
+
+  try {
+
+    if (!document.execCommand("copy")) {
+      throw new Error("Ошибка копирования");
+    }
+
+  } finally {
+
+    textarea.remove();
+
+    if (previousFocus instanceof HTMLElement) {
+      previousFocus.focus();
+    }
+
+  }
+
+}
+
+
+/* Отображение уведомления */
+
+function showCopyToast(success = true) {
+
+  if (!copyToast) return;
+
+  clearTimeout(copyToastTimer);
+
+  copyToast.textContent = success
+    ? "Скопировано в буфер обмена"
+    : "Не удалось скопировать";
+
+  copyToast.classList.add("is-visible");
+
+  copyToastTimer = setTimeout(() => {
+
+    copyToast.classList.remove("is-visible");
+
+  }, 2000);
+
+}
+
+
+/* Обработка нажатий на контакты */
+
+contactCopyButtons.forEach(button => {
+
+  button.addEventListener("click", async () => {
+
+    const value = button.dataset.copy;
+
+    try {
+
+      await copyContact(value);
+      showCopyToast();
+
+    } catch (error) {
+
+      showCopyToast(false);
+
+    }
+
+  });
+
+});

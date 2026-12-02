@@ -71,3 +71,98 @@
     justify-self: start;
   }
 }
+
+
+/* =========================================================
+   Копирование контактов
+   ========================================================= */
+
+.contact-copy {
+  display: inline-block;
+
+  padding: 0;
+  margin: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--accent);
+
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.contact-copy:hover,
+.footer-item a:hover {
+  color: var(--text);
+}
+
+
+/* Навигация с клавиатуры */
+
+.contact-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* =========================================================
+   Уведомление о копировании
+   ========================================================= */
+
+.copy-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+
+  padding: 14px 22px;
+  max-width: calc(100vw - 48px);
+
+  border-radius: 12px;
+
+  background: rgba(43, 47, 54, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Адаптация */
+
+@media (max-width: 580px) {
+  .copy-toast {
+    right: 16px;
+    bottom: 16px;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-toast {
+    transition: none;
+  }
+}

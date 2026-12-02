@@ -164,3 +164,17 @@
 .experience-section + .experience-section {
   margin-top: 26px;
 }
+
+
+/* Нижний отступ раскрытой карточки */
+
+.experience-details > .experience-section:last-child {
+  padding-bottom: 30px;
+}
+
+/* Кликабельная область карточки */
+
+.experience-item,
+.experience-item .experience-details {
+  cursor: pointer;
+}

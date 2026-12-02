@@ -73,3 +73,108 @@ h1 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+
+
+/* =========================================================
+   КНОПКА ВОЗВРАТА НАВЕРХ
+   ========================================================= */
+
+.scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+
+  background: rgba(43, 47, 54, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  color: #FFFFFF;
+
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+
+/* Видимое состояние */
+
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+/* Наведение */
+
+.scroll-top:hover {
+  background: rgba(43, 47, 54, 0.95);
+}
+
+
+/* Иконка */
+
+.scroll-top svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+
+/* Навигация с клавиатуры */
+
+.scroll-top:focus-visible {
+  outline: 2px solid #D90560;
+  outline-offset: 4px;
+}
+
+
+/* Мобильные устройства */
+
+@media (max-width: 580px) {
+
+  .scroll-top {
+    right: 16px;
+    bottom: 16px;
+
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+
+/* Отключение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-top {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}
