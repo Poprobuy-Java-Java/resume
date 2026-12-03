@@ -415,9 +415,11 @@
 
 .university-slider {
   width: 100%;
+  max-width: 900px;
   min-width: 0;
 
-  padding: 14px;
+  margin: 0 auto;
+  padding: 10px;
 
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);

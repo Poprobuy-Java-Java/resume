@@ -94,7 +94,20 @@
 
 
 <div class="sql_img_wrapper">
-<img src="../src/pic/crime_bd/bd_schema.png" class="sql_img_bd">
+
+  <div class="sql-map-magnifier">
+
+    <img
+      src="../src/pic/crime_bd/bd_schema.png"
+      class="sql_img_bd"
+      alt="Схема базы данных CRIME SQL">
+
+    <span class="sql-map-lens" aria-hidden="true">
+      <span class="sql-map-glass"></span>
+    </span>
+
+  </div>
+
 </div>
 
   <div class="crime-section-head">
@@ -142,15 +155,13 @@
             На камерах видно, как уборщица ночью случайно поменяла все клавиатуры местами в кабинете №401.
           </td>
         </tr>
-
         <tr>
           <td>№1105</td>
           <td>Ключ-карта</td>
           <td>
-            Сломанная ключ-карта на имя Меркурова Андрея Борисовчиа  найдена в мусорной корзине в холле.
+            Сломанная ключ-карта на имя Меркурова Андрея Борисовича найдена в мусорной корзине в холле.
           </td>
         </tr>
-
         <tr>
           <td>№1106</td>
           <td>Золотой степлер</td>
@@ -158,75 +169,52 @@
             В комнате охраны в одном из ящиков найден золотой степлер. Никто не знает как он там оказался.
           </td>
         </tr>
-
         <tr>
           <td>№1107</td>
           <td>Файл</td>
           <td>
             Исполняемый файл
-            <code>script_spam_noname_file_on_pc_users_ahahaha.sh</code>,
+            <b>script_spam_noname_file_on_pc_users_ahahaha.sh</b>,
             найденный на компьютере с инвентарным номером SC238312.
           </td>
         </tr>
       </tbody>
     </table>
   </div>
-
 </section>
 
-<section class="crime-section investigation-result">
 
-  <div class="investigation-result-content">
 
-    <div class="investigation-result-text">
-      <h2>Итог расследования</h2>
-
-      <p>
-        Для выполнения задания, студенту необходимо восстанавить временную шкалу инцидента, проверить алиби сотрудников, провести анализ журналов доступа и исключить ложные версии.
-      </p>
-
-      <p>
-        В результате он сможет выявить одного или нескольких сотрудников, чьи действия подтверждаются
-        совокупностью найденных цифровых следов. Решение должно быть обосновано SQL-запросами и конкретными записями из базы данных.
-      </p>
-    </div>
-
-    <div class="investigation-result-list">
-      <ul>
-        <li>изучение структуры базы данных;</li>
-        <li>формулировка и проверка аналитических гипотез;</li>
-        <li>сопоставление событий из нескольких таблиц;</li>
-        <li>дешифрование информации в базе данных;</li>
-      </ul>
-    </div>
-
+<!-- Итог расследования -->
+<section class="crime-section">
+  <div class="crime-section-head">
+    <h2>Итог расследования</h2>
   </div>
-
+  <div class="sql-text">
+    <p>
+      Для выполнения задания студенту необходимо восстановить
+      временную шкалу инцидента, проверить алиби сотрудников,
+      провести анализ журналов доступа и исключить ложные версии.
+    </p>
+    <p>
+      В результате он сможет выявить одного или нескольких сотрудников,
+      чьи действия подтверждаются совокупностью найденных цифровых следов.
+      Решение должно быть обосновано SQL-запросами и конкретными
+      записями из базы данных.
+    </p>
+  </div>
   <div class="case-closed">
-    <span class="case-closed-label">Дело №0325</span>
-
-    <div class="case-closed-main">
-      <strong>CASE CLOSED</strong>
-      <span>Расследование завершено</span>
-    </div>
+    <strong>CASE CLOSED</strong>
   </div>
 
 </section>
-
-
-
-
 
 </main>
-
-
-
- 
-
 
 <script src="../script.js"></script>
 <script src="../company_name.js"></script>
 <script src="../scroll_top.js"></script>
+<script src="../magnifier.js"></script>
 
     <style>
         .company-name {
@@ -239,7 +227,6 @@
             min-width: 160px;
             text-align: center;
         }
-
         .char {
             display: inline-block;
             min-width: 14px;

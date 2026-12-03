@@ -36,8 +36,6 @@
 
 .section-head h2 {
   margin: 0;
-  font-size: clamp(32px, 4vw, 52px);
-  letter-spacing: -0.04em;
 }
 
 .skill-grid,
@@ -80,7 +78,7 @@
   padding: 0 20px;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--font-small);
   font-weight: 700;
   border-radius: 0 0 16px 16px;
   box-shadow:
@@ -90,14 +88,11 @@
 
 .project-card h3 {
   margin: 0;
-  font-size: 24px;
-  letter-spacing: -0.03em;
 }
 
 .project-card p {
   margin: 16px 0 0;
   color: var(--muted);
-  line-height: 1.7;
 }
 
 .publication-list {
@@ -176,25 +171,12 @@
   font-size: 15px;
 }
 
-
-/* =========================================================
-   СЛАЙДЕР ПРОЕКТОВ
-   ========================================================= */
-
-
-/* Заголовок раздела и кнопки */
-
 .projects-section-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
 }
-
-
-/* =========================================================
-   Кнопки переключения
-   ========================================================= */
 
 .projects-slider-controls {
   display: flex;
@@ -206,25 +188,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 52px;
   height: 52px;
   flex: 0 0 52px;
-
   padding: 0;
-
   border: 1px solid var(--line);
   border-radius: 16px;
-
   background: #ffffff;
   color: var(--accent);
-
   font: inherit;
   font-size: 24px;
   line-height: 1;
-
   cursor: pointer;
-
   transition:
     background 0.25s ease,
     color 0.25s ease,
@@ -237,7 +212,6 @@
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-
   box-shadow: 0 8px 24px rgba(217, 5, 96, 0.18);
 }
 
@@ -248,11 +222,9 @@
 .projects-slider-btn:disabled {
   color: #aeb8c5;
   background: var(--bg-soft);
-
   opacity: 0.65;
   cursor: default;
 }
-
 
 /* =========================================================
    Контейнер слайдера
@@ -263,36 +235,26 @@
   min-width: 0;
 }
 
-
 /* =========================================================
    Горизонтальная сетка карточек
    ========================================================= */
 
 .projects-slider .project-grid {
   position: relative;
-
   display: grid;
-
   grid-template-columns: none;
   grid-auto-flow: column;
 
   /* Три карточки на экране */
-
   grid-auto-columns: calc((100% - 36px) / 3);
-
   gap: 18px;
   align-items: stretch;
-
   padding: 8px;
   margin: -8px;
-
   overflow-x: auto;
-
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 8px;
-
   overscroll-behavior-x: contain;
-
   scrollbar-width: none;
 }
 
@@ -307,9 +269,7 @@
 
 .projects-slider .project-card {
   min-width: 0;
-
   scroll-snap-align: start;
-
   display: flex;
   flex-direction: column;
 }
@@ -322,12 +282,23 @@
   box-shadow: 0 5px 16px rgba(43, 47, 54, 0.08);
 }
 
-
-/* Ссылки всегда находятся внизу карточек */
+/* Ссылка на страницу проекта */
 
 .projects-slider .project-link {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
   margin-top: auto;
+  padding-top: 28px;
+  color: var(--accent);
+  font-size: var(--font-button);
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.project-link:hover {
+  transform: translateX(4px);
+  letter-spacing: 0.02em;
 }
 
 

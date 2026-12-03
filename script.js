@@ -4,7 +4,7 @@ const portfolio = {
   {
     period: "2026 — 2028",
     degree: "Магистратура",
-    place: "ФГАОУ ВО «РГГУ",
+    place: "ФГАОУ ВО «РГГУ»",
     program: "Информационная безопасность / Организация и технологии защиты государственной тайны"
   },
   {
@@ -205,7 +205,7 @@ experience: [
 const projectsGrid = document.querySelector("#projectsGrid");
 const publicationsList = document.querySelector("#publicationsList");
 const experienceList = document.querySelector("#experienceList");
-const educationTimeline = document.querySelector("#educationTimeline");
+const educationList = document.querySelector("#educationList");
 
 
 projectsGrid.innerHTML = portfolio.projects
@@ -223,19 +223,13 @@ projectsGrid.innerHTML = portfolio.projects
   `)
   .join("");
 
-
-
-educationTimeline.innerHTML = portfolio.education
+educationList.innerHTML = portfolio.education
   .map(item => `
-    <article class="education-item">
-      <div class="education-marker"></div>
-
-      <div class="education-card">
-        <span class="education-period">${item.period}</span>
-        <h3>${item.degree}</h3>
-        <p class="education-place">${item.place}</p>
-        <p class="education-program">${item.program}</p>
-      </div>
+    <article class="education-card">
+      <span class="education-period">${item.period}</span>
+      <h3>${item.degree}</h3>
+      <p class="education-place">${item.place}</p>
+      <p class="education-program">${item.program}</p>
     </article>
   `)
   .join("");
@@ -256,7 +250,9 @@ experienceList.innerHTML = portfolio.experience
     <details class="experience-item">
       <summary>
         <div class="experience-main">
-          <span class="experience-period">${item.period}</span>
+          <div class="experience-period">
+  ${item.period.split(" — ").map(date => `<span>${date}</span>`).join("")}
+</div>
 
           <div>
             <h3>${item.company}</h3>
@@ -265,7 +261,17 @@ experienceList.innerHTML = portfolio.experience
           </div>
         </div>
 
-        <span class="experience-arrow">↓</span>
+        <span class="experience-arrow" aria-hidden="true">
+
+  <svg viewBox="0 0 567 567">
+
+    <path
+      d="M516.838 255.758C538.445 267.493 538.445 298.507 516.838 310.242L120.044 525.732C99.3882 536.95 74.25 521.996 74.25 498.49L74.25 67.5101C74.25 44.0044 99.3883 29.0502 120.044 40.2681L516.838 255.758Z"
+      fill="currentColor"/>
+
+  </svg>
+
+</span>
       </summary>
 
       <div class="experience-details">
@@ -288,34 +294,73 @@ experienceList.innerHTML = portfolio.experience
   .join("");
 
 
+/* =========================================================
+   РАСКРЫТИЕ КАРТОЧЕК ОПЫТА РАБОТЫ
+   ========================================================= */
+
 document.querySelectorAll(".experience-item").forEach(item => {
   const content = item.querySelector(".experience-details");
+
+  let animation = null;
 
   item.addEventListener("click", event => {
     event.preventDefault();
 
-    if (item.classList.contains("is-open")) {
-      content.style.maxHeight = content.scrollHeight + "px";
+    const willOpen = !item.classList.contains("is-open");
 
-      requestAnimationFrame(() => {
-        content.style.maxHeight = "0px";
-      });
+    // Текущая высота, включая незавершённую анимацию
+    const startHeight = item.open
+      ? content.getBoundingClientRect().height
+      : 0;
 
-      item.classList.remove("is-open");
-
-      setTimeout(() => {
-        item.removeAttribute("open");
-      }, 320);
-    } else {
-      item.setAttribute("open", "");
-      item.classList.add("is-open");
-
-      content.style.maxHeight = "0px";
-
-      requestAnimationFrame(() => {
-        content.style.maxHeight = content.scrollHeight + "px";
-      });
+    // Останавливаем предыдущую анимацию
+    if (animation) {
+      animation.cancel();
+      animation = null;
     }
+
+    item.classList.toggle("is-open", willOpen);
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Раскрытие без анимации при необходимости
+    if (reducedMotion || typeof content.animate !== "function") {
+      item.open = willOpen;
+      return;
+    }
+
+    // Содержимое должно быть доступно для измерения
+    item.open = true;
+
+    const endHeight = willOpen
+      ? content.scrollHeight
+      : 0;
+
+    const nextAnimation = content.animate(
+      [
+        { height: `${startHeight}px` },
+        { height: `${endHeight}px` }
+      ],
+      {
+        duration: 320,
+        easing: "ease",
+        fill: "both"
+      }
+    );
+
+    animation = nextAnimation;
+
+    nextAnimation.onfinish = () => {
+      if (animation !== nextAnimation) return;
+
+      item.open = willOpen;
+
+      // Возвращаем естественную высоту содержимого
+      nextAnimation.cancel();
+      animation = null;
+    };
   });
 });
 

@@ -12,8 +12,6 @@
   max-width: 680px;
   margin: 28px 0 0;
   color: var(--muted);
-  font-size: 20px;
-  line-height: 1.7;
 }
 
 .hero-actions {
@@ -31,10 +29,8 @@
   padding: 0 28px;
   border-radius: 14px;
   border: 1px solid transparent;
-
-  font-size: 15px;
+  font-size: var(--font-button);
   font-weight: 600;
-
   transition:
     background .2s ease,
     color .2s ease,

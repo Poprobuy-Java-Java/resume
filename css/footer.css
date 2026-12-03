@@ -1,5 +1,5 @@
-#contacnts {
-   scroll-margin-top: 100px;
+#contacts {
+  scroll-margin-top: 100px;
 }
 
 .footer {
@@ -30,22 +30,18 @@
 
 .footer-about h2 {
   margin: 0;
-  font-size: 26px;
-  letter-spacing: -0.03em;
 }
 
 .footer-about p {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
 }
 
 .footer-item span {
   display: block;
   margin-bottom: 4px;
   color: var(--text);   /* было var(--accent) */
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -53,7 +49,7 @@
 
 .footer-item a {
   color: var(--accent); /* было var(--text) */
-  font-size: 16px;
+  font-size: var(--font-body);
   font-weight: 600;
 }
 
@@ -79,22 +75,16 @@
 
 .contact-copy {
   display: inline-block;
-
   padding: 0;
   margin: 0;
-
   border: 0;
   background: transparent;
-
   color: var(--accent);
-
   font: inherit;
-  font-size: 16px;
+  font-size: var(--font-body);
   font-weight: 600;
-
   text-align: left;
   cursor: pointer;
-
   transition: color 0.2s ease;
 }
 
@@ -121,25 +111,19 @@
   right: 24px;
   bottom: 24px;
   z-index: 1000;
-
   padding: 14px 22px;
   max-width: calc(100vw - 48px);
-
   border-radius: 12px;
-
   background: rgba(43, 47, 54, 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-
   color: #ffffff;
-  font-size: 13px;
+  font-size: var(--font-caption);
   font-weight: 500;
   line-height: 1.5;
-
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;

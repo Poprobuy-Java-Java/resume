@@ -98,6 +98,9 @@
    ========================================================= */
 
 .dungeon-cover {
+  position: relative;
+
+  height: 440px;
   margin: 42px 0 0;
 
   overflow: hidden;
@@ -105,11 +108,27 @@
   background: var(--dungeon-dark);
 }
 
-.dungeon-cover img {
-  display: block;
+.dungeon-cover-ascii {
+  position: absolute;
+  top: 50%;
+  left: 50%;
 
-  width: 100%;
-  height: auto;
+  width: max-content;
+  margin: 0;
+
+  font-family: var(--dungeon-mono);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+
+  color: var(--dungeon-green);
+
+  white-space: pre;
+
+  transform: translate(-50%, -50%)
+             scale(var(--ascii-scale, 1));
+  transform-origin: center;
 }
 
 
@@ -154,19 +173,6 @@
   font-size: 14px;
 }
 
-.dungeon-placeholder-dark {
-  min-height: 440px;
-
-  border: 0;
-  border-radius: 0;
-
-  background: var(--dungeon-dark);
-}
-
-.dungeon-placeholder-dark span,
-.dungeon-placeholder-dark strong {
-  color: var(--dungeon-green);
-}
 
 
 /* =========================================================
@@ -277,7 +283,6 @@
   max-width: 1060px;
 }
 
-
 /* =========================================================
    Проблематика
    ========================================================= */
@@ -286,29 +291,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 48px;
-
-  align-items: start;
-}
-
-.dungeon-insight {
-  padding: 34px;
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  background: var(--bg-soft);
-}
-
-.dungeon-insight-label {
-  display: block;
-
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
+  align-items: center;
 }
 
 .dungeon-insight strong {
   display: block;
-  margin: 24px 0 12px;
+  margin: 0 0 18px;
 
   color: var(--accent);
   font-size: clamp(48px, 7vw, 80px);
@@ -318,24 +306,10 @@
 
 .dungeon-insight p {
   margin: 0;
-
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.65;
 }
 
-.dungeon-quote {
-  margin: 40px 0 0;
-  padding: 12px 0 12px 26px;
 
-  border-left: 4px solid var(--accent);
-
-  color: var(--text);
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.025em;
-}
 
 
 /* =========================================================
@@ -369,48 +343,289 @@
    Маршрут подземелья
    ========================================================= */
 
-.dungeon-route {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
 
-  margin-top: 42px;
+   /* =========================================================
+   ИНТЕРАКТИВНАЯ КАРТА ПОДЗЕМЕЛЬЯ
+   ========================================================= */
+
+.dungeon-levels {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 64px;
+
+  margin-top: 40px;
 }
 
-.dungeon-route-item {
-  padding: 28px 24px;
+
+/* =========================================================
+   Левая колонка — этажи
+   ========================================================= */
+
+.dungeon-levels-map {
+  display: grid;
+  gap: 8px;
+}
+
+.dungeon-level {
+  --level-color: var(--dungeon-green);
+
+  min-width: 0;
+}
+
+.dungeon-level-final {
+  --level-color: #F48A9C;
+}
+
+
+/* Кнопка этажа */
+
+.dungeon-level-button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  padding: 6px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--level-color);
+  font: inherit;
+
+  cursor: pointer;
+}
+
+.dungeon-level-button span {
+  flex-shrink: 0;
+
+  font-family: var(--dungeon-mono);
+  font-size: var(--font-small);
+  font-weight: 700;
+
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+
+/* Изображение этажа */
+
+.dungeon-level-button img {
+  display: block;
+
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 90px;
+
+  object-fit: contain;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+
+/* Наведение и выбранный этаж */
+
+.dungeon-level-button:hover img,
+.dungeon-level.is-active .dungeon-level-button img {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 0 10px var(--level-color));
+}
+
+.dungeon-level-button:hover span,
+.dungeon-level.is-active .dungeon-level-button span {
+  opacity: 1;
+}
+
+.dungeon-level-button:focus-visible {
+  outline: 2px solid var(--level-color);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   Раскрываемая легенда этажа
+   ========================================================= */
+
+.dungeon-level-story {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.dungeon-level.is-active .dungeon-level-story {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.dungeon-level-story-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dungeon-level-story-content {
+  padding: 14px 0 22px;
+}
+
+.dungeon-level-story-content h4 {
+  margin: 0 0 12px;
+  color: var(--level-color);
+}
+
+.dungeon-level-story-content p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   Правая колонка — информация об этаже
+   ========================================================= */
+
+.dungeon-level-info {
+  --level-color: var(--dungeon-green);
+
+  display: grid;
+  align-content: start;
+  gap: 22px;
+
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.dungeon-level-info.is-final {
+  --level-color: #F48A9C;
+}
+
+.dungeon-level-label {
+  color: var(--dungeon-gold);
+
+  font-family: var(--dungeon-mono);
+  font-size: var(--font-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.dungeon-level-info.is-final .dungeon-level-label {
+  color: var(--level-color);
+}
+
+.dungeon-level-info h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.dungeon-level-info p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   Начальное описание — шаги путешественника
+   ========================================================= */
+
+.dungeon-level-steps {
+  display: grid;
+  gap: 22px;
+
+  padding: 26px;
 
   border: 1px solid var(--line);
-  border-top: 3px solid var(--dungeon-gold);
-  border-radius: 0 0 18px 18px;
-
-  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  background: var(--dungeon-dark);
 }
 
-.dungeon-route-number {
-  display: block;
-  margin-bottom: 18px;
-
-  color: var(--dungeon-gold);
-  font-family: var(--dungeon-mono);
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.dungeon-route-item h3 {
-  margin: 0;
-
-  color: var(--text);
-  font-size: 21px;
-  letter-spacing: -0.03em;
-}
-
-.dungeon-route-item p {
-  margin: 12px 0 0;
+.dungeon-level-steps > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.65;
+}
+
+.dungeon-level-steps svg {
+  flex: 0 0 24px;
+
+  width: 24px;
+  height: 24px;
+
+  color: var(--dungeon-green);
+}
+
+.dungeon-level-hint {
+  color: var(--dungeon-green);
+  font-size: var(--font-small);
+}
+
+
+/* =========================================================
+   Теги компетенций
+   ========================================================= */
+
+.dungeon-level-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dungeon-level-tags span {
+  padding: 7px 12px;
+
+  border-radius: 8px;
+  background: var(--bg-soft);
+
+  color: var(--muted);
+  font-size: var(--font-small);
+}
+
+
+/* =========================================================
+   Команды Linux
+   ========================================================= */
+
+.dungeon-level-commands {
+  display: grid;
+  gap: 14px;
+
+  margin: 0;
+  padding: 24px;
+
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--dungeon-dark);
+
+  list-style: none;
+}
+
+.dungeon-level-commands li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: var(--dungeon-mono);
+  font-size: var(--font-body);
+  line-height: 1.4;
+
+  color: var(--dungeon-green);
+}
+
+.dungeon-level-commands li::before {
+  content: "$";
+  opacity: 0.45;
+}
+
+.dungeon-level-commands code {
+  font: inherit;
 }
 
 
@@ -577,35 +792,58 @@
 /* =========================================================
    Техническая архитектура
    ========================================================= */
+/* =========================================================
+   Техническая архитектура
+   ========================================================= */
 
 .dungeon-architecture {
-  padding: 38px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 22px;
 
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-
+  border-radius: var(--radius-lg);
   background: var(--dungeon-dark);
-  color: var(--text);
 }
 
 .dungeon-architecture-title {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 
   color: var(--text);
-  font-size: 20px;
+  font-size: var(--font-body);
   font-weight: 700;
   text-align: center;
 }
 
-.dungeon-arch-node {
-  width: 100%;
-  max-width: 340px;
 
-  margin: 0 auto;
-  padding: 20px;
+/* Основная компоновка */
+
+.dungeon-arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.dungeon-arch-main {
+  min-width: 0;
+}
+
+.dungeon-arch-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+
+/* Компоненты архитектуры */
+
+.dungeon-arch-node {
+  min-width: 0;
+  padding: 12px 10px;
 
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
 
   background: var(--dungeon-dark-soft);
   text-align: center;
@@ -614,71 +852,66 @@
 .dungeon-arch-node strong {
   display: block;
 
-  overflow-wrap: anywhere;
-
   color: var(--dungeon-green);
+
   font-family: var(--dungeon-mono);
-  font-size: 17px;
+  font-size: var(--font-small);
+
+  overflow-wrap: anywhere;
 }
 
 .dungeon-arch-node span {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
 
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: var(--font-caption);
+  line-height: 1.4;
 }
 
 .dungeon-arch-arrow {
-  padding: 12px 0;
+  padding: 3px 0;
 
   color: var(--dungeon-green);
-  font-size: 24px;
+  font-size: 20px;
+  line-height: 1.2;
   text-align: center;
 }
 
-.dungeon-sandbox {
-  position: relative;
 
-  padding: 48px 24px 24px;
+/* Границы песочницы */
+
+.dungeon-sandbox {
+  padding: 14px;
 
   border: 1px dashed #75977D;
-  border-radius: 20px;
+  border-radius: 12px;
 }
 
 .dungeon-sandbox-label {
-  position: absolute;
-  top: 16px;
-  left: 20px;
+  margin-bottom: 12px;
 
   color: var(--dungeon-green);
   font-family: var(--dungeon-mono);
   font-size: 12px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
 }
 
 .dungeon-arch-components {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.dungeon-arch-components .dungeon-arch-node {
-  max-width: none;
-  padding: 20px 10px;
-}
 
-.dungeon-arch-components .dungeon-arch-node strong {
-  font-size: 14px;
-}
+/* Файловая система */
 
 .dungeon-filesystem {
-  margin-top: 24px;
-  padding: 22px;
+  margin-top: 12px;
+  padding: 12px;
 
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
 
   background: var(--dungeon-dark-soft);
   text-align: center;
@@ -686,163 +919,38 @@
 
 .dungeon-filesystem strong {
   display: block;
-
-  color: var(--text);
-  font-size: 15px;
+  font-size: var(--font-small);
 }
 
 .dungeon-filesystem span {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
 
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.dungeon-architecture-caption {
-  margin: 20px 0 0;
-
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
+  font-size: var(--font-caption);
 }
 
 
-/* =========================================================
-   Карточки технических компонентов
-   ========================================================= */
+/* Внешние компоненты */
 
-.dungeon-component-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-
-  margin-top: 30px;
-}
-
-.dungeon-component {
-  min-width: 0;
-  padding: 28px;
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-
-  background: var(--bg-soft);
-
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.dungeon-component:hover {
-  border-color: var(--dungeon-green);
-  transform: translateY(-3px);
-}
-
-.dungeon-component > span {
-  color: var(--muted);
-  font-family: var(--dungeon-mono);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.dungeon-component h3 {
-  margin: 16px 0 0;
-
-  overflow-wrap: anywhere;
-
-  color: var(--dungeon-green);
-  font-family: var(--dungeon-mono);
-  font-size: 22px;
-}
-
-.dungeon-component p {
-  margin: 14px 0 0;
-
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-
-/* =========================================================
-   Прогресс путешественника
-   ========================================================= */
-
-.dungeon-progress-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 48px;
-
-  align-items: center;
-}
-
-.dungeon-progress-visual {
-  min-width: 0;
-  padding: 36px;
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-
-  background: var(--dungeon-dark);
-  color: var(--text);
-}
-
-.dungeon-progress-title {
-  color: var(--dungeon-green);
-  font-family: var(--dungeon-mono);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-}
-
-.dungeon-progress-score {
+.dungeon-arch-external {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  flex-direction: column;
+  justify-content: center;
 
-  margin-top: 24px;
+  padding: 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
-.dungeon-progress-score strong {
-  color: var(--text);
-  font-size: 64px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
+.dungeon-arch-external .dungeon-sandbox-label,
+.dungeon-arch-external .dungeon-arch-node strong,
+.dungeon-arch-external .dungeon-arch-arrow {
+  color: var(--dungeon-gold);
 }
+  
 
-.dungeon-progress-score span {
-  color: var(--muted);
-  font-family: var(--dungeon-mono);
-  font-size: 20px;
-}
-
-.dungeon-progress-track {
-  height: 14px;
-  margin-top: 24px;
-
-  overflow: hidden;
-
-  border-radius: 999px;
-  background: var(--bg-soft);
-}
-
-.dungeon-progress-fill {
-  width: 48.5714%;
-  height: 100%;
-
-  border-radius: inherit;
-  background: var(--dungeon-green);
-}
-
-.dungeon-progress-visual p {
-  margin: 16px 0 0;
-
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
 
 
 /* =========================================================
@@ -852,17 +960,9 @@
 .dungeon-results-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 48px;
 }
 
-.dungeon-result {
-  padding: 34px;
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-
-  background: var(--bg-soft);
-}
 
 .dungeon-result strong {
   display: block;
@@ -1050,36 +1150,44 @@
   }
 
   .dungeon-problem-grid,
-  .dungeon-progress-content,
-  .dungeon-mechanic,
-  .dungeon-mechanic-reverse {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+.dungeon-mechanic,
+.dungeon-mechanic-reverse {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
 
   .dungeon-mechanic-reverse .dungeon-mechanic-image {
     order: 0;
   }
 
-  .dungeon-route {
-    grid-template-columns: 1fr;
-  }
+  .dungeon-levels {
+  gap: 28px;
+}
 
-  .dungeon-arch-components {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.dungeon-level-button {
+  gap: 12px;
+}
+
+.dungeon-level-button img {
+  height: 76px;
+}
+
 
   .dungeon-architecture {
-    padding: 24px;
-  }
+  padding: 16px;
+}
+
+.dungeon-arch-layout {
+  grid-template-columns: 1fr;
+}
 
   .dungeon-terminal-body {
     padding: 28px;
   }
 
-  .dungeon-placeholder-dark {
-    min-height: 320px;
-  }
+.dungeon-cover {
+  height: 320px;
+}
 
   .dungeon-finale {
     padding: 38px;
@@ -1091,6 +1199,28 @@
 /* =========================================================
    Адаптация — мобильные устройства
    ========================================================= */
+@media (max-width: 680px) {
+
+  .dungeon-levels {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dungeon-levels-map {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .dungeon-level-info {
+    padding-top: 0;
+  }
+
+  .dungeon-level-button img {
+    height: 80px;
+  }
+
+}
 
 @media (max-width: 540px) {
 
@@ -1106,11 +1236,10 @@
     font-size: 12px;
   }
 
-  .dungeon-component-grid,
   .dungeon-results-grid,
-  .dungeon-arch-components {
-    grid-template-columns: 1fr;
-  }
+.dungeon-arch-components {
+  grid-template-columns: 1fr;
+}
 
   .dungeon-role-item {
     grid-template-columns: 40px minmax(0, 1fr);
@@ -1125,18 +1254,10 @@
     font-size: 20px;
   }
 
-  .dungeon-architecture {
-    padding: 18px;
-  }
 
-  .dungeon-sandbox {
-    padding: 48px 14px 14px;
-  }
+ 
 
-  .dungeon-sandbox-label {
-    left: 14px;
-    font-size: 10px;
-  }
+
 
   .dungeon-terminal-body {
     padding: 20px;
@@ -1147,20 +1268,26 @@
     padding: 18px;
   }
 
-  .dungeon-insight,
-  .dungeon-progress-visual,
-  .dungeon-result,
-  .dungeon-finale {
-    padding: 26px;
-  }
+.dungeon-finale {
+  padding: 26px;
+}
 
-  .dungeon-component {
-    padding: 22px;
-  }
+.dungeon-architecture {
+  padding: 12px;
+}
 
-  .dungeon-component h3 {
-    font-size: 19px;
-  }
+.dungeon-arch-entry {
+  grid-template-columns: 1fr;
+}
+
+.dungeon-arch-entry > .dungeon-arch-arrow {
+  transform: rotate(90deg);
+}
+
+.dungeon-sandbox,
+.dungeon-arch-external {
+  padding: 12px;
+}
 
   .dungeon-section-head p:not(.eyebrow),
   .dungeon-hero-description,
@@ -1177,6 +1304,17 @@
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+  .dungeon-level-button img,
+.dungeon-level-button span,
+.dungeon-level-story {
+  transition: none;
+}
+
+.dungeon-level-button:hover img,
+.dungeon-level.is-active .dungeon-level-button img {
+  transform: none;
+}
 
   .dungeon-terminal-cursor {
     animation: none;

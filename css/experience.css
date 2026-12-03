@@ -1,5 +1,5 @@
 #experience {
-   scroll-margin-top: 100px;
+  scroll-margin-top: 100px;
 }
 
 .experience-list {
@@ -7,15 +7,18 @@
   gap: 16px;
 }
 
+/* Карточка */
 .experience-item {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: #ffffff;
   overflow: hidden;
+  cursor: pointer;
 }
 
+
+/* Заголовок карточки */
 .experience-item summary {
-  position: relative;
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -28,92 +31,87 @@
   display: none;
 }
 
+.experience-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: var(--radius-lg);
+}
+
+
+/* Основная информация */
 .experience-main {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 28px;
+  min-width: 0;
 }
 
 .experience-period {
-  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: var(--text);
+  font-size: var(--font-small);
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .experience-item h3 {
   margin: 0;
-  font-size: 24px;
-  letter-spacing: -0.03em;
 }
 
 .experience-role {
   margin: 8px 0 0;
   color: var(--text);
-  font-size: 15px;
   font-weight: 600;
 }
 
-.experience-short {
-  margin: 12px 0 0;
-  color: var(--muted);
-  line-height: 1.7;
-}
 
+/* Кнопка раскрытия */
 .experience-arrow {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background:
-    linear-gradient(135deg, var(--accent), #ff6b9f);
-  box-shadow: 0 12px 26px rgba(217, 5, 96, 0.22);
-  color: transparent;
-  transition:
-    transform 0.32s ease,
-    box-shadow 0.32s ease,
-    border-radius 0.32s ease;
+
+  background: #ffffff;
+  color: var(--accent);
 }
 
-.experience-arrow::before,
-.experience-arrow::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 2px;
-  border-radius: 999px;
-  background: #ffffff;
+.experience-arrow svg {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  fill: currentColor;
+
+  transform: rotate(90deg);
   transition: transform 0.32s ease;
 }
 
-.experience-arrow::before {
-  left: 11px;
-  transform: translateY(-50%) rotate(45deg);
+.experience-item.is-open .experience-arrow svg {
+  transform: rotate(-90deg);
 }
 
-.experience-arrow::after {
-  right: 11px;
-  transform: translateY(-50%) rotate(-45deg);
-}
 
-.experience-item.is-open .experience-arrow {
-  transform: rotate(180deg);
-  border-radius: 50%;
-  box-shadow: 0 16px 34px rgba(217, 5, 96, 0.28);
-}
-
+/* Раскрываемое содержимое */
 .experience-details {
-  max-height: 0;
   overflow: hidden;
-  padding: 0 28px 0 calc(220px + 56px);
+  padding: 0 28px 0 276px;
   color: var(--muted);
-  transition:
-    max-height 0.32s ease,
-    padding 0.32s ease;
 }
 
-.experience-item.is-open .experience-details {
-  padding-bottom: 28px;
+
+.experience-details li {
+  margin-top: 8px;
 }
 
 .experience-details strong {
@@ -130,51 +128,52 @@
   line-height: 1.7;
 }
 
-.project-link {
-  display: inline-flex;
-  align-items: center;
-
-  margin-top: auto;
-  padding-top: 28px;
-
-  color: var(--accent);
-
-  font-size: 15px;
-  font-weight: 600;
-
-  transition: 0.25s ease;
+.experience-section + .experience-section {
+  margin-top: 26px;
 }
 
-.project-link:hover {
-  transform: translateX(4px);
-  letter-spacing: 0.02em;
+.experience-section:last-child {
+  padding-bottom: 30px;
 }
+
+
+/* Адаптация — планшеты */
 
 @media (max-width: 860px) {
+
   .experience-main {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 
   .experience-details {
-  padding-left: 28px;
-  padding-right: 28px;
- }
-}
-.experience-section + .experience-section {
-  margin-top: 26px;
+    padding-left: 28px;
+  }
+
 }
 
 
-/* Нижний отступ раскрытой карточки */
+/* Адаптация — мобильные устройства */
 
-.experience-details > .experience-section:last-child {
-  padding-bottom: 30px;
+@media (max-width: 580px) {
+
+  .experience-arrow {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+
+    border-radius: 12px;
+  }
+
 }
 
-/* Кликабельная область карточки */
 
-.experience-item,
-.experience-item .experience-details {
-  cursor: pointer;
+/* Отключение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-arrow svg {
+    transition: none;
+  }
+
 }

@@ -111,17 +111,8 @@
 
 .avatar-archetypes-image {
   min-height: 420px;
-  border-radius: 28px;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(68, 48, 143, 0.08),
-      rgba(217, 5, 96, 0.05)
-    );
 }
 
-
-/* Если позже вставите изображение внутрь блока */
 
 .avatar-archetypes-image img {
   display: block;

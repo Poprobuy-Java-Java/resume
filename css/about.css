@@ -26,7 +26,6 @@
   position: relative;
 }
 
-
 .about-slide-text {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -35,16 +34,11 @@
 
 .about-text h2 {
   margin: 0;
-  font-size: clamp(30px, 4vw, 44px);
-  line-height: 1.15;
-  letter-spacing: -0.04em;
 }
 
 .about-text p:not(.eyebrow) {
   margin-top: 22px;
   color: var(--muted);
-  font-size: 17px;
-  line-height: 1.8;
 }
 
 .about-quote {
@@ -161,7 +155,7 @@
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,.45);
   border-radius: 20px;
-  font-size: 13px;
+  font-size: var(--font-caption);
   font-weight: 600;
 }
 
